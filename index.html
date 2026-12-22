@@ -1,587 +1,481 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2026-Report Dashboard - Area 2</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.4 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary-color: #8B0000;
-            --primary-light: #a30000;
-            --secondary-color: #3498db;
-            --secondary-light: #5dade2;
-            --warning-color: #f39c12;
-            --danger-color: #e74c3c;
-            --success-color: #27ae60;
-            --info-color: #2980b9;
-            --light-color: #f8f9fa;
-            --dark-color: #2c3e50;
-            --gray-color: #95a5a6;
-            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.12);
-            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
-            --border-radius: 16px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
-            color: var(--dark-color);
+            background: linear-gradient(135deg, #eef2f7 0%, #dbe4f0 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            overflow-x: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
-
-        /* Settings Dropdown Menu - Daftar Store */
-        .settings-dropdown {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1001;
+        .header-gradient {
+            background: linear-gradient(135deg, #8B0000 0%, #2c3e50 100%);
         }
-
-        .settings-toggle {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: white;
-            border: none;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            font-size: 1.5rem;
-        }
-
-        .settings-toggle:hover {
-            transform: scale(1.1) rotate(30deg);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .settings-menu {
-            position: absolute;
-            top: 60px;
-            right: 0;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            border-radius: var(--border-radius);
-            padding: 20px;
-            box-shadow: var(--shadow);
-            display: none;
-            flex-direction: column;
-            gap: 15px;
-            min-width: 280px;
-            max-height: 80vh;
-            overflow-y: auto;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            z-index: 1002;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .settings-menu.active {
-            display: flex;
-        }
-
-        .store-section h3 {
-            font-size: 1rem;
-            color: var(--primary-color);
-            margin-bottom: 12px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .store-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .store-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 12px;
-            background: var(--light-color);
-            border-radius: 12px;
-            transition: var(--transition);
-            border: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .store-item:hover {
-            background: white;
-            box-shadow: var(--shadow);
-            transform: translateX(4px);
-        }
-
-        .store-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex: 1;
-        }
-
-        .store-icon {
-            width: 32px;
-            font-size: 1.2rem;
-            text-align: center;
-        }
-
-        .store-name {
-            font-weight: 600;
-            font-size: 0.9rem;
-            color: var(--dark-color);
-        }
-
-        .store-link {
-            background: var(--secondary-color);
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-        }
-
-        .store-link:hover {
-            background: var(--primary-color);
-            transform: translateY(-2px);
-        }
-
-        .logout-btn {
-            background: var(--danger-color);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .logout-btn:hover {
-            background: #c0392b;
-            transform: translateY(-2px);
-        }
-
-        /* Login Container */
-        .login-container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 50px 40px;
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            animation: fadeIn 0.6s ease-out;
-        }
-
-        .login-logo {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 3.5rem;
-        }
-
-        .login-title {
-            color: var(--dark-color);
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .login-subtitle {
-            color: var(--gray-color);
-            margin-bottom: 40px;
-            font-size: 1rem;
-        }
-
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .input-group {
-            position: relative;
-        }
-
-        .input-group i {
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gray-color);
-            font-size: 1.2rem;
-        }
-
-        .input-group input {
-            width: 100%;
-            padding: 18px 20px 18px 55px;
-            border: 2px solid #e9ecef;
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: var(--transition);
-            background-color: var(--light-color);
-            color: var(--dark-color);
-            font-weight: 500;
-        }
-
-        .input-group input:focus {
-            border-color: var(--secondary-color);
-            outline: none;
-            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.15);
-            background-color: white;
-            transform: translateY(-2px);
-        }
-
-        .login-btn {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: white;
-            border: none;
-            padding: 18px;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.2);
-        }
-
-        .login-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(139, 0, 0, 0.25);
-        }
-
-        .login-error {
-            color: var(--danger-color);
-            font-size: 0.9rem;
-            margin-top: 5px;
-            display: none;
-            font-weight: 500;
-            animation: shake 0.5s ease-in-out;
-        }
-
-        /* Dashboard */
-        .dashboard-container {
-            display: none;
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-            animation: slideUp 0.6s ease-out;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
-            color: white;
-            padding: 25px 30px;
-            text-align: center;
-            margin-bottom: 40px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(to right, var(--secondary-color), #f1c40f);
-        }
-
-        h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: 8px; }
-        .welcome-text { font-size: 1rem; opacity: 0.9; }
-
-        .tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: white;
-            padding: 15px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .tab-btn {
-            padding: 14px 28px;
-            background: var(--light-color);
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: var(--transition);
-            color: var(--dark-color);
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .tab-btn:hover {
-            background: var(--secondary-light);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-light) 100%);
-            color: white;
-            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
-        }
-
-        .tab-content { display: none; animation: fadeIn 0.5s ease; }
-        .tab-content.active { display: block; }
-
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
         .report-card {
-            background: white;
-            border-radius: var(--border-radius);
-            padding: 30px 25px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: none;
+            border-radius: 1rem;
             text-decoration: none;
-            color: var(--dark-color);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            position: relative;
-            overflow: hidden;
+            color: #2c3e50;
+            height: 100%;
         }
-
-        .report-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            transform: scaleX(0);
-            transition: var(--transition);
-            transform-origin: left;
-        }
-
         .report-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12) !important;
+            color: #8B0000;
         }
-
-        .report-card:hover::before { transform: scaleX(1); }
-
         .report-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            transition: var(--transition);
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            transition: transform 0.25s ease;
         }
-
-        .report-card:hover .report-icon { transform: scale(1.1); }
-        .report-title { font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
-
-        /* Warna icon berbeda-beda untuk setiap laporan */
-        .icon-clr-1 { color: #e74c3c; }  /* merah */
-        .icon-clr-2 { color: #3498db; }  /* biru */
-        .icon-clr-3 { color: #2ecc71; }  /* hijau */
-        .icon-clr-4 { color: #f39c12; }  /* orange */
-        .icon-clr-5 { color: #9b59b6; }  /* ungu */
-        .icon-clr-6 { color: #1abc9c; }  /* toska */
-        .icon-clr-7 { color: #d35400; }  /* pumpkin */
-        .icon-clr-8 { color: #27ae60; }  /* hijau tua */
-        .icon-clr-9 { color: #2980b9; }  /* biru tua */
-        .icon-clr-10 { color: #8e44ad; } /* ungu tua */
-        .icon-clr-11 { color: #16a085; } /* hijau kebiruan */
-        .icon-clr-12 { color: #c0392b; } /* merah bata */
-        .icon-clr-13 { color: #2c3e50; } /* biru gelap */
-        .icon-clr-14 { color: #e67e22; } /* jingga */
-        .icon-clr-15 { color: #f1c40f; } /* kuning */
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes shake { 0%,100%{transform:translateX(0)} 10%,30%,50%,70%,90%{transform:translateX(-5px)} 20%,40%,60%,80%{transform:translateX(5px)} }
-
-        @media (max-width: 768px) {
-            .dashboard-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-            .tab-btn { padding: 12px 20px; font-size: 0.9rem; }
-            h1 { font-size: 2rem; }
-            .settings-menu { min-width: 260px; }
+        .report-card:hover .report-icon {
+            transform: scale(1.1);
         }
-        @media (max-width: 480px) { .dashboard-grid { grid-template-columns: 1fr; } .tab-btn { padding: 10px 15px; } }
+        .nav-pills .nav-link {
+            color: #495057;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            padding: 0.65rem 1.25rem;
+            transition: all 0.2s ease;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #8B0000;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.3);
+        }
+        .login-card {
+            max-width: 420px;
+            width: 100%;
+            border-radius: 1.25rem;
+            border: none;
+        }
+        .btn-maroon {
+            background-color: #8B0000;
+            color: #fff;
+            border: none;
+        }
+        .btn-maroon:hover {
+            background-color: #6d0000;
+            color: #fff;
+        }
+        .floating-store-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1040;
+            width: 56px;
+            height: 56px;
+        }
     </style>
 </head>
-<body>
-    <div class="settings-dropdown" id="settingsDropdown">
-        <button class="settings-toggle" id="settingsToggle"><i class="fas fa-store"></i></button>
-        <div class="settings-menu" id="settingsMenu">
-            <div class="store-section">
-                <h3><i class="fas fa-map-marker-alt"></i> List Dashboard Store</h3>
-                <div class="store-list" id="storeListContainer"></div>
+<body class="d-flex flex-column justify-content-center align-items-center py-4">
+
+    <!-- Login Section -->
+    <div id="loginContainer" class="container d-flex justify-content-center">
+        <div class="card login-card shadow-lg p-4 p-sm-5 text-center bg-white">
+            <div class="mb-3" style="color: #8B0000;">
+                <i class="fas fa-chart-line fa-3x"></i>
             </div>
-            <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
-        </div>
-    </div>
+            <h2 class="fw-bold mb-1">Report Dashboard Area 2</h2>
+            <p class="text-muted small mb-4">Masukkan password untuk mengakses dashboard</p>
 
-    <div class="login-container" id="loginContainer">
-        <div class="login-logo"><i class="fas fa-chart-line"></i></div>
-        <h1 class="login-title">Report Dashboard Area 2</h1>
-        <p class="login-subtitle">Enter password to access the dashboard</p>
-        <form class="login-form" id="loginForm">
-            <div class="input-group"><i class="fas fa-lock"></i><input type="password" id="password" placeholder="Enter password" required autofocus></div>
-            <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> Access Dashboard</button>
-            <div class="login-error" id="loginError">Incorrect password. Please try again.</div>
-        </form>
-        <div style="margin-top: 30px; font-size: 0.85rem; color: var(--gray-color);">
-            <p><i class="fas fa-info-circle"></i> Update Version: <strong>v 3.0</strong></p>
-            <p style="margin-top: 10px; font-size: 0.75rem;"><i class="fas fa-shield-alt"></i> Auto logout after 45 minutes</p>
-        </div>
-    </div>
+            <form id="loginForm">
+                <div class="input-group input-group-lg mb-3">
+                    <span class="input-group-text bg-light border-end-0 text-muted">
+                        <i class="fas fa-lock"></i>
+                    </span>
+                    <input type="password" id="password" class="form-control bg-light border-start-0" placeholder="Enter password" required autofocus>
+                </div>
+                <button type="submit" class="btn btn-maroon btn-lg w-100 fw-semibold shadow-sm">
+                    <i class="fas fa-sign-in-alt me-2"></i> Access Dashboard
+                </button>
+                <div id="loginError" class="alert alert-danger py-2 mt-3 small mb-0 d-none" role="alert">
+                    <i class="fas fa-exclamation-circle me-1"></i> Password salah. Silakan coba lagi.
+                </div>
+            </form>
 
-    <div class="dashboard-container" id="dashboardContainer">
-        <header><h1>Report Dashboard Area 2</h1><p class="welcome-text">Access all your reports and analytics in one place</p></header>
-        <div class="tabs">
-            <button class="tab-btn active" data-tab="daily"><i class="fas fa-calendar-day"></i> Daily Report</button>
-            <button class="tab-btn" data-tab="weekly"><i class="fas fa-calendar-week"></i> Weekly Report</button>
-            <button class="tab-btn" data-tab="monthly"><i class="fas fa-calendar-alt"></i> Monthly Report</button>
-            <button class="tab-btn" data-tab="project"><i class="fas fa-project-diagram"></i> Project Report</button>
-            <button class="tab-btn" data-tab="app"><i class="fas fa-th"></i> App Report</button>
-        </div>
-
-        <!-- Daily Report dengan warna icon berbeda-beda -->
-        <div id="daily" class="tab-content active">
-            <div class="dashboard-grid">
-                <!--<a href="https://ekabogainti-my.sharepoint.com/:x:/g/personal/tubagus_amin_hokben_co_id/IQD4ee7_kh86RL6YXoziVUMYAYcGzKu7whr4eqSJPxFoLbA?e=PB2FO6" class="report-card" target="_blank"><div class="report-icon icon-clr-12"><i class="fas fa-utensils"></i></div><div class="report-title">Online Menu Availability</div></a>-->
-                  <!--<a href="commingsoon.html" class="report-card" target="_blank"><div class="report-icon icon-clr-10"><i class="fas fa-shopping-bag"></i></div><div class="report-title">Rekap DOI & Penjualan Promo NPL</div></a>-->
-                <a href="month_qaindex_2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-1"><i class="fas fa-list-alt"></i></div><div class="report-title">QA Index 2026</div></a>
-                <a href="select_month_reg2.html" class="report-card" target="_blank"><div class="report-icon icon-clr-3"><i class="fas fa-server"></i></div><div class="report-title">Form Inspeksi & Serah Terima Brankas Reg 2</div></a>
-                  <a href="select_store_modal2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-4"><i class="fas fa-address-book"></i></div><div class="report-title">Area 2 - Laporan Modal TMS 2026</div></a>
-                 <a href="select_store_sales2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-5"><i class="fas fa-chart-line"></i></div><div class="report-title">Monitoring sales harian 2026 - Area 2</div></a>
-                <!--<a href="sales_regional.html" class="report-card" target="_blank"><div class="report-icon icon-clr-6"><i class="fas fa-map-marked-alt"></i></div><div class="report-title">Progress Daily Sales Regional 2026</div></a>-->                
-                <a href="https://hws.hokben.net/PestControl/Login.aspx" class="report-card" target="_blank"><div class="report-icon icon-clr-7"><i class="fas fa-bug"></i></div><div class="report-title">Pest Control management</div></a>
-                <a href="month_doi_2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-8"><i class="fas fa-boxes"></i></div><div class="report-title">Monitoring Day Of Inventory 2026 (DOI Area 2)</div></a>
-                <a href="month_doi_2026_pusat.html" class="report-card" target="_blank"><div class="report-icon icon-clr-9"> <i class="fas fa-cubes"></i></div><div class="report-title">LPB Monitoring DOI 2026 </div></a>
-                <a href="https://hokbendoor.zohocreatorportal.com/#Page:Report_Store" class="report-card" target="_blank"><div class="report-icon icon-clr-4"><i class="fas fa-door-open"></i></div><div class="report-title">Door Report</div></a>
-                <a href="select_month_suhu.html" class="report-card" target="_blank"><div class="report-icon icon-clr-12"><i class="fas fa-temperature-high"></i></div><div class="report-title">Monitoring Suhu Area 2</div></a>
-                <!--<a href="https://docs.google.com/spreadsheets/d/1lh4Qsye6KPjXAiFlWhHrGG0KI-Rq8iF2/edit?usp=sharing&ouid=104956695162123697923&rtpof=true&sd=true" class="report-card" target="_blank"><div class="report-icon icon-clr-13"><i class="fas fa-cube"></i></div><div class="report-title">Report Waste Lost Daily To Weekly - REG 2</div></a>-->
-            </div>
-        </div>
-
-        <!-- Weekly Report -->
-        <div id="weekly" class="tab-content">
-            <div class="dashboard-grid">
-                <a href="qaindex/select_aplikasi.html" class="report-card" target="_blank"><div class="report-icon icon-clr-8"><i class="fas fa-refresh"></i></div><div class="report-title">Rekap Reimburse Cancel Order Ojol 2026</div></a>
-               
-                <a href="qaindex/select_form.html" class="report-card" target="_blank"><div class="report-icon icon-clr-2"><i class="fas fa-newspaper"></i></div><div class="report-title">Formulir Upload Foto Log Book & End of Day POS</div></a>
-                <a href="https://ekabogainti-my.sharepoint.com/:x:/g/personal/yudo_wibowo_hokben_co_id/IQAj0BGac2goRa03AAQD2COiARMnpG9Uk9Gcg-GllFGytRM?e=4eGBx5" class="report-card" target="_blank"><div class="report-icon icon-clr-3"><i class="fas fa-cubes"></i></div><div class="report-title">Report TLC - Ebitda Minus</div></a>
-               <!-- <a href="select_kursi2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-2"><i class="fas fa-chair"></i></div><div class="report-title">Rekap Keterisian Kursi & Hujan 2026</div></a>
-                <a href="select_traffic2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-3"><i class="fas fa-sort-amount-desc"></i></div><div class="report-title">Rekap Traffic Count 2026</div></a>
-                <a href="mon/select_fixo.html" class="report-card" target="_blank"><div class="report-icon icon-clr-4"><i class="fas fa-cubes"></i></div><div class="report-title">Fix Order 2026</div></a>-->
-            </div>
-        </div>
-
-        <!-- Monthly Report -->
-        <div id="monthly" class="tab-content">
-            <div class="dashboard-grid">
-                <a href="select_store_PNL2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-1"><i class="fas fa-database"></i></div><div class="report-title">PNL Store 2026</div></a>
-                <a href="https://ekabogainti-my.sharepoint.com/:f:/g/personal/arinto_purnomo_hokben_co_id/IgB3-0ZfSVIuT4TeeSBDoC40AeJ0TvXut1YdnH7nMo3b0Z4?e=XbTdot" class="report-card" target="_blank"><div class="report-icon icon-clr-2"><i class="fas fa-bars"></i></div><div class="report-title">Bisnis Plan Area 2 - 2026</div></a>
-                <a href="https://monthlyarea2.taplink.id/" class="report-card" target="_blank"><div class="report-icon icon-clr-3"><i class="fas fa-users"></i></div><div class="report-title">Project SDM Regional 2</div></a>
-                <a href="https://docs.google.com/spreadsheets/d/13h6PNBpaAVgO21xyBJEZdL2Js-YOcu6Q/edit?usp=sharing&ouid=102327769132945159637&rtpof=true&sd=true" class="report-card" target="_blank"><div class="report-icon icon-clr-5"><i class="fas fa-briefcase"></i></div><div class="report-title">Data Monitoring Expense Regional 2026</div></a>
-                <a href="https://docs.google.com/spreadsheets/d/1e2NHGqm5mawiQh5-kvVGpZGdHaErCj2d/edit?usp=sharing&ouid=104956695162123697923&rtpof=true&sd=true" class="report-card" target="_blank"><div class="report-icon icon-clr-6"><i class="fas fa-user"></i></div><div class="report-title">YIELD REGIONAL 2026</div></a>
-                <a href="https://ekabogainti-my.sharepoint.com/:x:/g/personal/arinto_purnomo_hokben_co_id/IQAqVrYnrYGFTpucVWmwVeumAf1O7WTGNyWb7RDWaql0S0Q?e=363RNm" class="report-card" target="_blank"><div class="report-icon icon-clr-7"><i class="fas fa-gift"></i></div><div class="report-title">Monitoring Sales Lebaran 2026</div></a>
-                <a href="rmo 2026.html" class="report-card" target="_blank"><div class="report-icon icon-clr-8"><i class="fas fa-bullseye"></i></div><div class="report-title">Restaurant Monthly Objektif 2026 (RMO)</div></a>
-                <a href="https://docs.google.com/spreadsheets/d/1RGF10nsahbkDZlY_XdfpjB9zy_vU2oxz/edit?usp=sharing&ouid=104956695162123697923&rtpof=true&sd=true" class="report-card" target="_blank"><div class="report-icon icon-clr-9"><i class="fas fa-binoculars"></i></div><div class="report-title">Report Audit QSC 2026</div></a>
-                <a href="qaindex/proker.html" class="report-card" target="_blank"><div class="report-icon icon-clr-10"><i class="fas fa-road"></i></div><div class="report-title">Report Proker 2026</div></a>
-                <a href="qaindex/tlc.html" class="report-card" target="_blank"><div class="report-icon icon-clr-1"><i class="fas fa-heart"></i></div><div class="report-title">Report Store TLC 2026</div></a>
-                <a href="dashoboard2025.html" class="report-card" target="_blank"><div class="report-icon icon-clr-11"><i class="fas fa-dashboard"></i></div><div class="report-title">Dashboard 2025</div></a>
-                
-            </div>
-        </div>
-
-        <!-- Project Report -->
-        <div id="project" class="tab-content">
-            <div class="dashboard-grid">
-                <a href="https://docs.google.com/spreadsheets/d/1XK0AW0-ZLv4Aq-uOYH5UlMWUwM2j4e31/edit?usp=drivesdk&ouid=105850800277277443809&rtpof=true&sd=true" class="report-card" target="_blank"><div class="report-icon icon-clr-12"><i class="fas fa-trash-restore"></i></div><div class="report-title">Rekap Disposal Non Asset 2026</div></a>
-                <a href="https://docs.google.com/spreadsheets/d/1DpafG1xJiUd1oQS38tRVGEmHHujDS23b/edit?usp=drivesdk&ouid=105850800277277443809&rtpof=true&sd=true" class="report-card" target="_blank"><div class="report-icon icon-clr-13"><i class="fas fa-swatchbook"></i></div><div class="report-title">Assessment Disposal Asset 2026</div></a>
-                <a href="#" class="report-card" target="_blank"><div class="report-icon icon-clr-14"><i class="fas fa-tools"></i></div><div class="report-title">CX index 2026 Area 2</div></a>
-                <a href="https://docs.google.com/spreadsheets/d/1YTN8aM913dqT8F4iS6qQTbEYuaNnAlhq/edit?gid=699429974#gid=699429974" class="report-card" target="_blank"><div class="report-icon icon-clr-15"><i class="fas fa-comment-dots"></i></div><div class="report-title">Report monitoring Complain 2026</div></a>
-            </div>
-        </div>
-
-        <!-- App Report -->
-        <div id="app" class="tab-content">
-            <div class="dashboard-grid">
-                <a href="https://tools.pdf24.org/en/all-tools" class="report-card" target="_blank"><div class="report-icon icon-clr-1"><i class="fas fa-tools"></i></div><div class="report-title">Aplikasi Serba Bisa Free</div></a>
-                <a href="qrcode.html" class="report-card" target="_blank"><div class="report-icon icon-clr-2"><i class="fas fa-barcode"></i></div><div class="report-title">Generator QR Code</div></a>
-                <a href="grab.html" class="report-card" target="_blank"><div class="report-icon icon-clr-3"><i class="fas fa-motorcycle"></i></div><div class="report-title">Check Menu Grab</div></a>
-                <a href="gofood.html" class="report-card" target="_blank"><div class="report-icon icon-clr-4"><i class="fas fa-utensils"></i></div><div class="report-title">Check Menu Gofood</div></a>
-                <a href="http://localhost:8082/fixorder/index.php/auth/login" class="report-card" target="_blank"><div class="report-icon icon-clr-5"><i class="fas fa-wrench"></i></div><div class="report-title">Fix order</div></a>
-                <a href="https://helpdesk.hokben.net/helpdesk/ticket/6452" class="report-card" target="_blank"><div class="report-icon icon-clr-6"><i class="fas fa-headset"></i></div><div class="report-title">Helpdesk</div></a>
-                <a href="https://pettycash.hokben.io/" class="report-card" target="_blank"><div class="report-icon icon-clr-7"><i class="fas fa-cash-register"></i></div><div class="report-title">LPS Petty cash</div></a>
-                <a href="https://osds.hokben.net/?page=bGlzdG9yZGVy" class="report-card" target="_blank"><div class="report-icon icon-clr-8"><i class="fas fa-shipping-fast"></i></div><div class="report-title">OSDS</div></a>
-                <a href="https://hsa.hokben.net/login" class="report-card" target="_blank"><div class="report-icon icon-clr-9"><i class="fas fa-shield-alt"></i></div><div class="report-title">HSA DPTO</div></a>
-                <a href="https://online.hokben.net/hokadoc/" class="report-card" target="_blank"><div class="report-icon icon-clr-10"><i class="fas fa-file-medical"></i></div><div class="report-title">Hokadoc</div></a>
-                <a href="http://172.18.100.164/login" class="report-card" target="_blank"><div class="report-icon icon-clr-11"><i class="fas fa-user-clock"></i></div><div class="report-title">Absen</div></a>
-                <a href="https://online.hokben.net/websurvey/amcp-panel/login" class="report-card" target="_blank"><div class="report-icon icon-clr-12"><i class="fas fa-key"></i></div><div class="report-title">Feedback key</div></a>
-                <a href="http://172.18.100.166/Reports/Pages/Report.aspx?ItemPath=%2fDept+Customer+Experience%2fLaporan+Feedback+Customer%2fFeedback+Store" class="report-card" target="_blank"><div class="report-icon icon-clr-13"><i class="fas fa-comment-alt"></i></div><div class="report-title">Feedback monitoring</div></a>
-                <a href="https://online.hokben.net/lms/login/index.php" class="report-card" target="_blank"><div class="report-icon icon-clr-14"><i class="fas fa-chart-line"></i></div><div class="report-title">LMS</div></a>
-                <a href="https://forms.office.com/pages/responsepage.aspx?id=_ePu3TRUtkmHF1S-DfreIpRhEHlZ0-9KstYFWVq6n8hUOVBVR1I5NUI0VFFBU0pENTkwVklTV0lOOS4u&route=shorturl" class="report-card" target="_blank"><div class="report-icon icon-clr-15"><i class="fas fa-wallet"></i></div><div class="report-title">Request Form Void Backdate</div></a>
+            <div class="mt-4 pt-3 border-top text-muted small">
+                <p class="mb-1"><i class="fas fa-info-circle me-1"></i> Update Version: <strong>v 3.1 (Bootstrap)</strong></p>
+                <p class="mb-0" style="font-size: 0.75rem;"><i class="fas fa-shield-alt me-1"></i> Auto logout setelah 45 menit</p>
             </div>
         </div>
     </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardContainer" class="container-xl d-none w-100">
+        <!-- Header -->
+        <header class="header-gradient text-white rounded-4 shadow p-4 p-md-5 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start gap-3">
+            <div>
+                <h1 class="fw-bold mb-1"><i class="fas fa-chart-pie me-2"></i>Report Dashboard Area 2</h1>
+                <p class="mb-0 opacity-75">Akses seluruh laporan dan analitik operasional di satu tempat</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-light fw-semibold shadow-sm" data-bs-toggle="offcanvas" data-bs-target="#storeOffcanvas">
+                    <i class="fas fa-store text-danger me-1"></i> Daftar Store
+                </button>
+                <button class="btn btn-outline-light fw-semibold" id="logoutHeaderBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-white p-2 rounded-4 shadow-sm mb-4">
+            <ul class="nav nav-pills nav-fill flex-column flex-sm-row gap-1" id="reportTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="daily-tab" data-bs-toggle="pill" data-bs-target="#daily" type="button" role="tab">
+                        <i class="fas fa-calendar-day me-2"></i>Daily Report
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="weekly-tab" data-bs-toggle="pill" data-bs-target="#weekly" type="button" role="tab">
+                        <i class="fas fa-calendar-week me-2"></i>Weekly Report
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="monthly-tab" data-bs-toggle="pill" data-bs-target="#monthly" type="button" role="tab">
+                        <i class="fas fa-calendar-alt me-2"></i>Monthly Report
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="project-tab" data-bs-toggle="pill" data-bs-target="#project" type="button" role="tab">
+                        <i class="fas fa-project-diagram me-2"></i>Project Report
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="app-tab" data-bs-toggle="pill" data-bs-target="#app" type="button" role="tab">
+                        <i class="fas fa-th me-2"></i>App Report
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content" id="reportTabsContent">
+            <!-- Daily Report -->
+            <div class="tab-pane fade show active" id="daily" role="tabpanel">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <a href="month_qaindex_2026.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-danger"><i class="fas fa-list-alt"></i></div>
+                            <div class="fw-semibold">QA Index 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="select_month_reg2.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-server"></i></div>
+                            <div class="fw-semibold">Form Inspeksi & Serah Terima Brankas Reg 2</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="select_store_modal2026.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-warning"><i class="fas fa-address-book"></i></div>
+                            <div class="fw-semibold">Area 2 - Laporan Modal TMS 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="select_store_sales2026.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#9b59b6;"><i class="fas fa-chart-line"></i></div>
+                            <div class="fw-semibold">Monitoring sales harian 2026 - Area 2</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://hws.hokben.net/PestControl/Login.aspx" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#d35400;"><i class="fas fa-bug"></i></div>
+                            <div class="fw-semibold">Pest Control management</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="month_doi_2026.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-boxes"></i></div>
+                            <div class="fw-semibold">Monitoring Day Of Inventory 2026 (DOI Area 2)</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="month_doi_2026_pusat.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-primary"><i class="fas fa-cubes"></i></div>
+                            <div class="fw-semibold">LPB Monitoring DOI 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://hokbendoor.zohocreatorportal.com/#Page:Report_Store" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-warning"><i class="fas fa-door-open"></i></div>
+                            <div class="fw-semibold">Door Report</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="select_month_suhu.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#c0392b;"><i class="fas fa-temperature-high"></i></div>
+                            <div class="fw-semibold">Monitoring Suhu Area 2</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Report -->
+            <div class="tab-pane fade" id="weekly" role="tabpanel">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <a href="qaindex/select_aplikasi.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-sync-alt"></i></div>
+                            <div class="fw-semibold">Rekap Reimburse Cancel Order Ojol 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="qaindex/select_form.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-primary"><i class="fas fa-newspaper"></i></div>
+                            <div class="fw-semibold">Formulir Upload Foto Log Book & End of Day POS</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://ekabogainti-my.sharepoint.com/:x:/g/personal/yudo_wibowo_hokben_co_id/IQAj0BGac2goRa03AAQD2COiARMnpG9Uk9Gcg-GllFGytRM?e=4eGBx5" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-info"><i class="fas fa-cubes"></i></div>
+                            <div class="fw-semibold">Report TLC - Ebitda Minus</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Report -->
+            <div class="tab-pane fade" id="monthly" role="tabpanel">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <a href="select_store_PNL2026.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-danger"><i class="fas fa-database"></i></div>
+                            <div class="fw-semibold">PNL Store 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://ekabogainti-my.sharepoint.com/:f:/g/personal/arinto_purnomo_hokben_co_id/IgB3-0ZfSVIuT4TeeSBDoC40AeJ0TvXut1YdnH7nMo3b0Z4?e=XbTdot" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-primary"><i class="fas fa-bars"></i></div>
+                            <div class="fw-semibold">Bisnis Plan Area 2 - 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://monthlyarea2.taplink.id/" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-users"></i></div>
+                            <div class="fw-semibold">Project SDM Regional 2</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://docs.google.com/spreadsheets/d/13h6PNBpaAVgO21xyBJEZdL2Js-YOcu6Q/edit?usp=sharing&ouid=102327769132945159637&rtpof=true&sd=true" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#9b59b6;"><i class="fas fa-briefcase"></i></div>
+                            <div class="fw-semibold">Data Monitoring Expense Regional 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://docs.google.com/spreadsheets/d/1e2NHGqm5mawiQh5-kvVGpZGdHaErCj2d/edit?usp=sharing&ouid=104956695162123697923&rtpof=true&sd=true" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#1abc9c;"><i class="fas fa-user"></i></div>
+                            <div class="fw-semibold">YIELD REGIONAL 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://ekabogainti-my.sharepoint.com/:x:/g/personal/arinto_purnomo_hokben_co_id/IQAqVrYnrYGFTpucVWmwVeumAf1O7WTGNyWb7RDWaql0S0Q?e=363RNm" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#d35400;"><i class="fas fa-gift"></i></div>
+                            <div class="fw-semibold">Monitoring Sales Lebaran 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="rmo 2026.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-bullseye"></i></div>
+                            <div class="fw-semibold">Restaurant Monthly Objektif 2026 (RMO)</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://docs.google.com/spreadsheets/d/1RGF10nsahbkDZlY_XdfpjB9zy_vU2oxz/edit?usp=sharing&ouid=104956695162123697923&rtpof=true&sd=true" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-primary"><i class="fas fa-binoculars"></i></div>
+                            <div class="fw-semibold">Report Audit QSC 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="qaindex/proker.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#8e44ad;"><i class="fas fa-road"></i></div>
+                            <div class="fw-semibold">Report Proker 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="qaindex/tlc.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-danger"><i class="fas fa-heart"></i></div>
+                            <div class="fw-semibold">Report Store TLC 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="dashoboard2025.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#16a085;"><i class="fas fa-tachometer-alt"></i></div>
+                            <div class="fw-semibold">Dashboard 2025</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Report -->
+            <div class="tab-pane fade" id="project" role="tabpanel">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <a href="https://docs.google.com/spreadsheets/d/1XK0AW0-ZLv4Aq-uOYH5UlMWUwM2j4e31/edit?usp=drivesdk&ouid=105850800277277443809&rtpof=true&sd=true" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#c0392b;"><i class="fas fa-trash-restore"></i></div>
+                            <div class="fw-semibold">Rekap Disposal Non Asset 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://docs.google.com/spreadsheets/d/1DpafG1xJiUd1oQS38tRVGEmHHujDS23b/edit?usp=drivesdk&ouid=105850800277277443809&rtpof=true&sd=true" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-dark"><i class="fas fa-swatchbook"></i></div>
+                            <div class="fw-semibold">Assessment Disposal Asset 2026</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="#" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#e67e22;"><i class="fas fa-tools"></i></div>
+                            <div class="fw-semibold">CX index 2026 Area 2</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://docs.google.com/spreadsheets/d/1YTN8aM913dqT8F4iS6qQTbEYuaNnAlhq/edit?gid=699429974#gid=699429974" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-warning"><i class="fas fa-comment-dots"></i></div>
+                            <div class="fw-semibold">Report monitoring Complain 2026</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Report -->
+            <div class="tab-pane fade" id="app" role="tabpanel">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <div class="col">
+                        <a href="https://tools.pdf24.org/en/all-tools" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-danger"><i class="fas fa-tools"></i></div>
+                            <div class="fw-semibold">Aplikasi Serba Bisa Free</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="qrcode.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-primary"><i class="fas fa-barcode"></i></div>
+                            <div class="fw-semibold">Generator QR Code</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="grab.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-motorcycle"></i></div>
+                            <div class="fw-semibold">Check Menu Grab</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="gofood.html" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-warning"><i class="fas fa-utensils"></i></div>
+                            <div class="fw-semibold">Check Menu Gofood</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="http://localhost:8082/fixorder/index.php/auth/login" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#9b59b6;"><i class="fas fa-wrench"></i></div>
+                            <div class="fw-semibold">Fix order</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://helpdesk.hokben.net/helpdesk/ticket/6452" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#1abc9c;"><i class="fas fa-headset"></i></div>
+                            <div class="fw-semibold">Helpdesk</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://pettycash.hokben.io/" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#d35400;"><i class="fas fa-cash-register"></i></div>
+                            <div class="fw-semibold">LPS Petty cash</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://osds.hokben.net/?page=bGlzdG9yZGVy" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-success"><i class="fas fa-shipping-fast"></i></div>
+                            <div class="fw-semibold">OSDS</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://hsa.hokben.net/login" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-primary"><i class="fas fa-shield-alt"></i></div>
+                            <div class="fw-semibold">HSA DPTO</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://online.hokben.net/hokadoc/" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#8e44ad;"><i class="fas fa-file-medical"></i></div>
+                            <div class="fw-semibold">Hokadoc</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="http://172.18.100.164/login" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#16a085;"><i class="fas fa-user-clock"></i></div>
+                            <div class="fw-semibold">Absen</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://online.hokben.net/websurvey/amcp-panel/login" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#c0392b;"><i class="fas fa-key"></i></div>
+                            <div class="fw-semibold">Feedback key</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="http://172.18.100.166/Reports/Pages/Report.aspx?ItemPath=%2fDept+Customer+Experience%2fLaporan+Feedback+Customer%2fFeedback+Store" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-dark"><i class="fas fa-comment-alt"></i></div>
+                            <div class="fw-semibold">Feedback monitoring</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://online.hokben.net/lms/login/index.php" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon" style="color:#e67e22;"><i class="fas fa-chart-line"></i></div>
+                            <div class="fw-semibold">LMS</div>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="https://forms.office.com/pages/responsepage.aspx?id=_ePu3TRUtkmHF1S-DfreIpRhEHlZ0-9KstYFWVq6n8hUOVBVR1I5NUI0VFFBU0pENTkwVklTV0lOOS4u&route=shorturl" target="_blank" class="card report-card shadow-sm p-4 text-center">
+                            <div class="report-icon text-warning"><i class="fas fa-wallet"></i></div>
+                            <div class="fw-semibold">Request Form Void Backdate</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offcanvas Sidebar Daftar Store -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="storeOffcanvas" aria-labelledby="storeOffcanvasLabel">
+        <div class="offcanvas-header header-gradient text-white">
+            <h5 class="offcanvas-title fw-bold" id="storeOffcanvasLabel">
+                <i class="fas fa-map-marker-alt me-2"></i>List Dashboard Store
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div class="list-group list-group-flush gap-2" id="storeListContainer"></div>
+            <button class="btn btn-danger w-100 mt-4 fw-semibold py-2" id="logoutBtn">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
-        const VALID_PASSWORD = "8070";
-        const SESSION_TIMEOUT = 45;
+        const VALID_PASSWORD = "8888";
+        const SESSION_TIMEOUT = 45; // menit
         let logoutTimer;
 
         const stores = [
-            { name: "HB Green Pramuka Square ", icon: "fas fa-store", color: "#e74c3c", link: "commingsoon.html" },
+            { name: "HB Green Pramuka Square", icon: "fas fa-store", color: "#e74c3c", link: "commingsoon.html" },
             { name: "HB Sabang", icon: "fas fa-store", color: "#3498db", link: "https://reportdatastore.github.io/sabang/" },
             { name: "HB Ruko Pecenongan", icon: "fas fa-store", color: "#2ecc71", link: "https://reportdatastore.github.io/pecenongan133/" },
             { name: "HB Gambir", icon: "fas fa-store", color: "#f39c12", link: "https://reportdatastore.github.io/gambir/" },
             { name: "HB Ruko Benhil", icon: "fas fa-store", color: "#9b59b6", link: "https://reportdatastore.github.io/rukobenhil/" },
             { name: "HB Rawasari", icon: "fas fa-store", color: "#1abc9c", link: "https://reportdatastore.github.io/rawasari124/" },
-             { name: "HB Plaza Senayan", icon: "fas fa-store", color: "#1abc9c", link: "commingsoon.html" },
-              { name: "HB Mangga Dua Mall", icon: "fas fa-store", color: "#1abc9c", link: "commingsoon.html" },
+            { name: "HB Plaza Senayan", icon: "fas fa-store", color: "#1abc9c", link: "commingsoon.html" },
+            { name: "HB Mangga Dua Mall", icon: "fas fa-store", color: "#1abc9c", link: "commingsoon.html" }
         ];
 
         function renderStoreList() {
@@ -589,88 +483,77 @@
             if (!container) return;
             container.innerHTML = '';
             stores.forEach(store => {
-                const div = document.createElement('div');
-                div.className = 'store-item';
-                div.innerHTML = `
-                    <div class="store-info">
-                        <div class="store-icon" style="color: ${store.color}"><i class="${store.icon}"></i></div>
-                        <span class="store-name">${store.name}</span>
+                const item = document.createElement('div');
+                item.className = 'list-group-item d-flex align-items-center justify-content-between rounded-3 border bg-light p-3';
+                item.innerHTML = `
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="${store.icon} fs-5" style="color: ${store.color}"></i>
+                        <span class="fw-semibold small text-dark">${store.name}</span>
                     </div>
-                    <a href="${store.link}" target="_blank" class="store-link"><i class="fas fa-external-link-alt"></i> Buka</a>
+                    <a href="${store.link}" target="_blank" class="btn btn-sm btn-primary rounded-pill px-3">
+                        <i class="fas fa-external-link-alt me-1"></i>Buka
+                    </a>
                 `;
-                container.appendChild(div);
+                container.appendChild(item);
             });
         }
 
-        function setupTabs() {
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                    this.classList.add('active');
-                    document.getElementById(this.getAttribute('data-tab')).classList.add('active');
-                    resetSessionTimer();
-                });
-            });
+        function doLogout() {
+            localStorage.removeItem('isLoggedIn');
+            clearTimeout(logoutTimer);
+            document.getElementById('dashboardContainer').classList.add('d-none');
+            document.getElementById('loginContainer').classList.remove('d-none');
+            document.getElementById('loginForm').reset();
+            document.getElementById('password').focus();
+
+            const offcanvasEl = document.getElementById('storeOffcanvas');
+            const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+            if (bsOffcanvas) bsOffcanvas.hide();
         }
 
         function resetSessionTimer() {
             clearTimeout(logoutTimer);
-            logoutTimer = setTimeout(() => {
-                localStorage.removeItem('isLoggedIn');
-                document.getElementById('settingsToggle').style.display = 'none';
-                document.getElementById('dashboardContainer').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'block';
-                document.getElementById('loginForm').reset();
-                document.getElementById('password').focus();
-            }, SESSION_TIMEOUT * 60 * 1000);
+            logoutTimer = setTimeout(doLogout, SESSION_TIMEOUT * 60 * 1000);
         }
 
         function showDashboard() {
-            document.getElementById('loginContainer').style.display = 'none';
-            document.getElementById('dashboardContainer').style.display = 'block';
-            document.getElementById('settingsToggle').style.display = 'flex';
+            document.getElementById('loginContainer').classList.add('d-none');
+            document.getElementById('dashboardContainer').classList.remove('d-none');
             resetSessionTimer();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
             renderStoreList();
-            if (localStorage.getItem('isLoggedIn') === 'true') showDashboard();
-            setupTabs();
-            document.getElementById('settingsToggle').addEventListener('click', (e) => {
-                e.stopPropagation();
-                document.getElementById('settingsMenu').classList.toggle('active');
-            });
-            document.addEventListener('click', () => document.getElementById('settingsMenu').classList.remove('active'));
-            document.getElementById('logoutBtn').addEventListener('click', () => {
-                localStorage.removeItem('isLoggedIn');
-                clearTimeout(logoutTimer);
-                document.getElementById('settingsToggle').style.display = 'none';
-                document.getElementById('dashboardContainer').style.display = 'none';
-                document.getElementById('loginContainer').style.display = 'block';
-                document.getElementById('loginForm').reset();
-                document.getElementById('password').focus();
-                document.getElementById('settingsMenu').classList.remove('active');
-            });
+
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showDashboard();
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', doLogout);
+            document.getElementById('logoutHeaderBtn').addEventListener('click', doLogout);
+
             document.getElementById('loginForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const pwd = document.getElementById('password').value;
+                const errorBox = document.getElementById('loginError');
+
                 if (pwd === VALID_PASSWORD) {
                     localStorage.setItem('isLoggedIn', 'true');
+                    errorBox.classList.add('d-none');
                     showDashboard();
                 } else {
-                    document.getElementById('loginError').style.display = 'block';
-                    setTimeout(() => document.getElementById('loginError').style.display = 'none', 2000);
+                    errorBox.classList.remove('d-none');
+                    setTimeout(() => errorBox.classList.add('d-none'), 2500);
                     document.getElementById('password').value = '';
                     document.getElementById('password').focus();
                 }
             });
-            document.getElementById('password').addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+
+            ['mousemove', 'keypress', 'click'].forEach(ev => {
+                document.addEventListener(ev, () => {
+                    if (localStorage.getItem('isLoggedIn') === 'true') resetSessionTimer();
+                });
             });
-            ['mousemove', 'keypress', 'click'].forEach(ev => document.addEventListener(ev, () => {
-                if (localStorage.getItem('isLoggedIn') === 'true') resetSessionTimer();
-            }));
         });
     </script>
 </body>
