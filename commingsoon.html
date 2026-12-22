@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon | RK</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #d9b56d;
+  --light-gold: #f5dfac;
+  --dark: #080b13;
+  --muted: #a8acb8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--dark);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ARTISTIC BACKGROUND */
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 75% 30%,
+      rgba(159,112,48,.23), transparent 40%),
+    radial-gradient(ellipse at 10% 80%,
+      rgba(39,71,104,.25), transparent 40%),
+    linear-gradient(135deg,#080b13,#111827 55%,#080b13);
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  background-image:
+    url("https://www.transparenttextures.com/patterns/cubes.png");
+}
+
+.glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(110px);
+  background: rgba(209,165,88,.15);
+  top: 10%;
+  right: -150px;
+  animation: float 9s ease-in-out infinite alternate;
+}
+
+.glow2 {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(100px);
+  background: rgba(48,91,132,.18);
+  bottom: -100px;
+  left: -100px;
+  animation: float 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(35px); }
+}
+
+/* MAIN */
+.wrapper {
+  min-height: 100vh;
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 7%;
+  display: flex;
+  flex-direction: column;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-status {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--light-gold);
+  border: 1px solid rgba(217,181,109,.35);
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.03);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 75px 0;
+}
+
+.content {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px,8vw,88px);
+  line-height: 1.1;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.description {
+  max-width: 570px;
+  margin: auto;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 48px auto 42px;
+}
+
+.time-box {
+  width: 110px;
+  height: 115px;
+  border: 1px solid rgba(217,181,109,.28);
+  border-radius: 15px;
+  background: rgba(255,255,255,.045);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,.18);
+  transition: .3s;
+}
+
+.time-box:hover {
+  border-color: var(--gold);
+  transform: translateY(-6px);
+}
+
+.time-box strong {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--light-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* PROGRESS */
+.progress-area {
+  max-width: 430px;
+  margin: 0 auto 38px;
+  text-align: left;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.progress-label span:last-child {
+  color: var(--gold);
+}
+
+.progress-bar {
+  height: 4px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.12);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 75%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#9d7740,#f5dfac);
+  box-shadow: 0 0 15px rgba(217,181,109,.5);
+}
+
+/* BUTTON */
+.button {
+  display: inline-block;
+  text-decoration: none;
+  padding: 16px 30px;
+  border-radius: 40px;
+  background: linear-gradient(120deg,#a47b3e,#e8cb8d);
+  color: #15120c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(217,181,109,.25);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  font-size: 11px;
+  color: #858a97;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  .wrapper { padding: 25px 20px; }
+
+  .logo { font-size: 25px; }
+
+  .nav-status {
+    font-size: 9px;
+    padding: 8px 11px;
+    letter-spacing: 1px;
+  }
+
+  main { padding: 65px 0; }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .description { font-size: 12px; }
+
+  .countdown { gap: 8px; margin: 38px auto; }
+
+  .time-box {
+    width: 75px;
+    height: 85px;
+    border-radius: 11px;
+  }
+
+  .time-box strong { font-size: 25px; }
+  .time-box small { font-size: 8px; letter-spacing: 1px; }
+
+  footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="glow"></div>
+  <div class="glow2"></div>
+</div>
+
+<div class="wrapper">
+
+  <nav>
+    <div class="logo">RK<span>.</span></div>
+    <div class="nav-status">● UNDER DEVELOPMENT</div>
+  </nav>
+
+  <main>
+    <section class="content">
+
+      <div class="eyebrow">
+        Something Amazing Is Coming
+      </div>
+
+      <h1>
+        Coming <span>Soon.</span>
+      </h1>
+
+      <p class="description">
+        Kami sedang mempersiapkan sesuatu yang istimewa.
+        Pengalaman baru dengan tampilan lebih modern,
+        fitur lebih lengkap, dan layanan yang lebih baik
+        akan segera hadir untuk Anda.
+      </p>
+
+      <div class="countdown">
+
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <small>Days</small>
+        </div>
+
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <small>Hours</small>
+        </div>
+
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <small>Minutes</small>
+        </div>
+
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <small>Seconds</small>
+        </div>
+
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label">
+          <span>WEBSITE DEVELOPMENT</span>
+          <span>75% COMPLETED</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <a href="mailto:info@example.com" class="button">
+        CONTACT US &nbsp; →
+      </a>
+
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 <span>RK.</span> All Rights Reserved.</div>
+    <div>Designed with creativity & passion.</div>
+  </footer>
+
+</div>
+
+<script>
+
+// UBAH TANGGAL PELUNCURAN DI SINI
+const launchDate = new Date("2027-01-11T01:00:00+07:00").getTime();
+
+function updateCountdown() {
+
+  const now = new Date().getTime();
+  const distance = launchDate - now;
+
+  if (distance <= 0) {
+    document.querySelector(".countdown").innerHTML =
+      "<h2 style='color:#e8cb8d'>WE ARE LIVE!</h2>";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor((distance % 86400000) / 3600000);
+  const minutes = Math.floor((distance % 3600000) / 60000);
+  const seconds = Math.floor((distance % 60000) / 1000);
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2,"0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2,"0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2,"0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>
