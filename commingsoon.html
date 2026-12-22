@@ -1,443 +1,430 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coming Soon | RK</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | RM — Grand Line Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #c81d25;
+            --crimson-dark: #7a0c12;
+            --gold: #f0c45b;
+            --light-gold: #ffe9a8;
+            --navy: #071324;
+            --navy-mid: #0e2442;
+            --parchment: #f4ead5;
+            --muted: #b9c5d6;
+        }
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<style>
-:root {
-  --gold: #d9b56d;
-  --light-gold: #f5dfac;
-  --dark: #080b13;
-  --muted: #a8acb8;
-}
+        body {
+            min-height: 100vh;
+            background: var(--navy);
+            color: var(--parchment);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+        /* ONE PIECE x JAPANESE WAVE BACKGROUND */
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 80% 18%, rgba(240, 196, 91, 0.20), transparent 36%),
+                radial-gradient(circle at 15% 85%, rgba(200, 29, 37, 0.24), transparent 42%),
+                linear-gradient(160deg, #050d1a 0%, #0d223d 55%, #071324 100%);
+        }
 
-body {
-  min-height: 100vh;
-  background: var(--dark);
-  color: white;
-  font-family: 'Montserrat', sans-serif;
-  overflow-x: hidden;
-}
+        .seigaiha {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.08;
+            background-image:
+                radial-gradient(circle at 50% 100%, transparent 22%, var(--gold) 23%, var(--gold) 26%, transparent 27%, transparent 42%, var(--gold) 43%, var(--gold) 46%, transparent 47%);
+            background-size: 76px 38px;
+        }
 
-/* ARTISTIC BACKGROUND */
-.background {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse at 75% 30%,
-      rgba(159,112,48,.23), transparent 40%),
-    radial-gradient(ellipse at 10% 80%,
-      rgba(39,71,104,.25), transparent 40%),
-    linear-gradient(135deg,#080b13,#111827 55%,#080b13);
-}
+        .glow {
+            position: absolute;
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            filter: blur(120px);
+            background: rgba(240, 196, 91, 0.16);
+            top: -120px;
+            right: -140px;
+            animation: float 9s ease-in-out infinite alternate;
+        }
 
-.background::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .13;
-  background-image:
-    url("https://www.transparenttextures.com/patterns/cubes.png");
-}
+        .glow2 {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            filter: blur(110px);
+            background: rgba(200, 29, 37, 0.22);
+            bottom: -120px;
+            left: -120px;
+            animation: float 7s ease-in-out infinite alternate-reverse;
+        }
 
-.glow {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  filter: blur(110px);
-  background: rgba(209,165,88,.15);
-  top: 10%;
-  right: -150px;
-  animation: float 9s ease-in-out infinite alternate;
-}
+        @keyframes float {
+            from { transform: translateY(-18px); }
+            to { transform: translateY(32px); }
+        }
 
-.glow2 {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  filter: blur(100px);
-  background: rgba(48,91,132,.18);
-  bottom: -100px;
-  left: -100px;
-  animation: float 7s ease-in-out infinite alternate-reverse;
-}
+        /* LAYOUT */
+        .wrapper {
+            min-height: 100vh;
+            max-width: 1220px;
+            margin: auto;
+            padding: 32px 6%;
+            display: flex;
+            flex-direction: column;
+        }
 
-@keyframes float {
-  from { transform: translateY(-20px); }
-  to { transform: translateY(35px); }
-}
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
 
-/* MAIN */
-.wrapper {
-  min-height: 100vh;
-  max-width: 1250px;
-  margin: auto;
-  padding: 35px 7%;
-  display: flex;
-  flex-direction: column;
-}
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-shadow: 0 3px 0 var(--crimson-dark);
+        }
 
-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+        .logo-badge {
+            font-family: 'Bangers', cursive;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            color: var(--navy);
+            background: var(--gold);
+            padding: 2px 9px;
+            border-radius: 4px;
+            border: 2px solid var(--crimson);
+            transform: rotate(-4deg);
+        }
 
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  color: var(--gold);
-  letter-spacing: 2px;
-}
+        .nav-status {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--light-gold);
+            border: 1px solid rgba(240, 196, 91, 0.45);
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(200, 29, 37, 0.16);
+            backdrop-filter: blur(8px);
+        }
 
-.logo span {
-  color: white;
-}
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 64px 0;
+        }
 
-.nav-status {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: var(--light-gold);
-  border: 1px solid rgba(217,181,109,.35);
-  padding: 10px 18px;
-  border-radius: 30px;
-  background: rgba(255,255,255,.03);
-}
+        .content {
+            width: 100%;
+            max-width: 840px;
+            text-align: center;
+            animation: appear 1s ease;
+        }
 
-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 75px 0;
-}
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-.content {
-  width: 100%;
-  max-width: 800px;
-  text-align: center;
-  animation: appear 1.2s ease;
-}
+        .kanji-tag {
+            display: inline-block;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--light-gold);
+            background: linear-gradient(90deg, transparent, rgba(200, 29, 37, 0.35), transparent);
+            border-top: 1px solid rgba(240, 196, 91, 0.4);
+            border-bottom: 1px solid rgba(240, 196, 91, 0.4);
+            padding: 7px 22px;
+            margin-bottom: 24px;
+        }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(56px, 9.5vw, 102px);
+            letter-spacing: 4px;
+            line-height: 1;
+            color: var(--parchment);
+            text-shadow: 4px 4px 0 var(--crimson), 8px 8px 0 rgba(0, 0, 0, 0.55);
+            margin-bottom: 22px;
+        }
 
-.eyebrow {
-  color: var(--gold);
-  font-size: 12px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 28px;
-}
+        h1 span {
+            color: var(--gold);
+        }
 
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(48px,8vw,88px);
-  line-height: 1.1;
-  font-weight: 600;
-  margin-bottom: 25px;
-}
+        .description {
+            max-width: 590px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 1.95;
+            color: var(--muted);
+        }
 
-h1 span {
-  color: var(--gold);
-  font-style: italic;
-}
+        /* COUNTDOWN — LOG POSE / WANTED CARDS */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 44px auto 38px;
+        }
 
-.description {
-  max-width: 570px;
-  margin: auto;
-  font-size: 14px;
-  line-height: 2;
-  color: var(--muted);
-}
+        .time-box {
+            width: 118px;
+            padding: 16px 12px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #f8f0dc 0%, #e7d5b0 100%);
+            color: var(--navy);
+            border: 3px solid var(--navy);
+            box-shadow: 0 10px 0 var(--crimson-dark), 0 18px 30px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease;
+            position: relative;
+        }
 
-/* COUNTDOWN */
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin: 48px auto 42px;
-}
+        .time-box::before {
+            content: "WANTED";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Bangers', cursive;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            background: var(--crimson);
+            color: #fff;
+            padding: 1px 8px;
+            border-radius: 3px;
+        }
 
-.time-box {
-  width: 110px;
-  height: 115px;
-  border: 1px solid rgba(217,181,109,.28);
-  border-radius: 15px;
-  background: rgba(255,255,255,.045);
-  backdrop-filter: blur(12px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 35px rgba(0,0,0,.18);
-  transition: .3s;
-}
+        .time-box:hover {
+            transform: translateY(-6px) rotate(-1deg);
+        }
 
-.time-box:hover {
-  border-color: var(--gold);
-  transform: translateY(-6px);
-}
+        .time-box strong {
+            display: block;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
+        }
 
-.time-box strong {
-  font-size: 36px;
-  font-weight: 600;
-  color: var(--light-gold);
-  font-variant-numeric: tabular-nums;
-}
+        .time-box small {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-top: 6px;
+            color: var(--crimson-dark);
+            text-transform: uppercase;
+        }
 
-.time-box small {
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 10px;
-  color: var(--muted);
-  text-transform: uppercase;
-}
+        /* PROGRESS — GRAND LINE ROUTE */
+        .progress-area {
+            max-width: 460px;
+            margin: 0 auto 36px;
+            text-align: left;
+        }
 
-/* PROGRESS */
-.progress-area {
-  max-width: 430px;
-  margin: 0 auto 38px;
-  text-align: left;
-}
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
 
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
+        .progress-label span:last-child {
+            color: var(--gold);
+        }
 
-.progress-label span:last-child {
-  color: var(--gold);
-}
+        .progress-bar {
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(240, 196, 91, 0.35);
+            overflow: hidden;
+        }
 
-.progress-bar {
-  height: 4px;
-  border-radius: 20px;
-  background: rgba(255,255,255,.12);
-  overflow: hidden;
-}
+        .progress-fill {
+            height: 100%;
+            width: 75%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold), var(--light-gold));
+            box-shadow: 0 0 18px rgba(240, 196, 91, 0.45);
+        }
 
-.progress-fill {
-  height: 100%;
-  width: 75%;
-  border-radius: 20px;
-  background: linear-gradient(90deg,#9d7740,#f5dfac);
-  box-shadow: 0 0 15px rgba(217,181,109,.5);
-}
+        /* BUTTON */
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 16px 34px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--crimson) 0%, #a11219 100%);
+            color: var(--light-gold);
+            border: 2px solid var(--gold);
+            font-family: 'Bangers', cursive;
+            font-size: 20px;
+            letter-spacing: 2px;
+            box-shadow: 0 6px 0 #420508, 0 14px 26px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
 
-/* BUTTON */
-.button {
-  display: inline-block;
-  text-decoration: none;
-  padding: 16px 30px;
-  border-radius: 40px;
-  background: linear-gradient(120deg,#a47b3e,#e8cb8d);
-  color: #15120c;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  transition: .3s;
-}
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #420508, 0 18px 32px rgba(240, 196, 91, 0.25);
+        }
 
-.button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(217,181,109,.25);
-}
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(240, 196, 91, 0.22);
+            font-size: 11px;
+            color: var(--muted);
+        }
 
-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 25px;
-  border-top: 1px solid rgba(255,255,255,.1);
-  font-size: 11px;
-  color: #858a97;
-}
+        footer span {
+            color: var(--gold);
+            font-weight: 700;
+        }
 
-footer span {
-  color: var(--gold);
-}
-
-/* MOBILE */
-@media(max-width:600px) {
-  .wrapper { padding: 25px 20px; }
-
-  .logo { font-size: 25px; }
-
-  .nav-status {
-    font-size: 9px;
-    padding: 8px 11px;
-    letter-spacing: 1px;
-  }
-
-  main { padding: 65px 0; }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 3px;
-  }
-
-  .description { font-size: 12px; }
-
-  .countdown { gap: 8px; margin: 38px auto; }
-
-  .time-box {
-    width: 75px;
-    height: 85px;
-    border-radius: 11px;
-  }
-
-  .time-box strong { font-size: 25px; }
-  .time-box small { font-size: 8px; letter-spacing: 1px; }
-
-  footer {
-    flex-direction: column;
-    gap: 12px;
-    text-align: center;
-  }
-}
-</style>
+        @media (max-width: 600px) {
+            .wrapper { padding: 24px 18px; }
+            .logo { font-size: 26px; }
+            .nav-status { font-size: 9px; padding: 8px 12px; letter-spacing: 1px; }
+            .countdown { gap: 10px; margin: 34px auto; }
+            .time-box { width: 76px; padding: 14px 6px; }
+            .time-box strong { font-size: 24px; }
+            .time-box small { font-size: 8px; letter-spacing: 1px; }
+            footer { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
 </head>
-
 <body>
+    <div class="background">
+        <div class="glow"></div>
+        <div class="glow2"></div>
+    </div>
+    <div class="seigaiha"></div>
 
-<div class="background">
-  <div class="glow"></div>
-  <div class="glow2"></div>
-</div>
+    <div class="wrapper">
+        <nav>
+            <div class="logo">
+                RM<span>.</span>
+                <span class="logo-badge">AREA 2</span>
+            </div>
+            <div class="nav-status">● SET SAIL SOON</div>
+        </nav>
 
-<div class="wrapper">
+        <main>
+            <section class="content">
+                <div class="kanji-tag">新世界へ · GRAND LINE 2027</div>
+                <h1>COMING <span>SOON.</span></h1>
+                <p class="description">
+                    Kru <strong>RM</strong> sedang menyiapkan pelayaran baru dengan tampilan lebih tajam,
+                    navigasi yang lebih cepat, dan laporan operasional yang siap mengarungi musim berikutnya.
+                </p>
 
-  <nav>
-    <div class="logo">RK<span>.</span></div>
-    <div class="nav-status">● UNDER DEVELOPMENT</div>
-  </nav>
+                <div class="countdown">
+                    <div class="time-box">
+                        <strong id="days">00</strong>
+                        <small>Days</small>
+                    </div>
+                    <div class="time-box">
+                        <strong id="hours">00</strong>
+                        <small>Hours</small>
+                    </div>
+                    <div class="time-box">
+                        <strong id="minutes">00</strong>
+                        <small>Minutes</small>
+                    </div>
+                    <div class="time-box">
+                        <strong id="seconds">00</strong>
+                        <small>Seconds</small>
+                    </div>
+                </div>
 
-  <main>
-    <section class="content">
+                <div class="progress-area">
+                    <div class="progress-label">
+                        <span>LOG POSE PROGRESS</span>
+                        <span>75% COMPLETED</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
 
-      <div class="eyebrow">
-        Something Amazing Is Coming
-      </div>
+                <a href="mailto:info@example.com" class="button">SEND DEN DEN MUSHI →</a>
+            </section>
+        </main>
 
-      <h1>
-        Coming <span>Soon.</span>
-      </h1>
+        <footer>
+            <div>© 2026 <span>RM.</span> All Rights Reserved.</div>
+            <div>Forged with Nakama Spirit &amp; Grand Line Style.</div>
+        </footer>
+    </div>
 
-      <p class="description">
-        Kami sedang mempersiapkan sesuatu yang istimewa.
-        Pengalaman baru dengan tampilan lebih modern,
-        fitur lebih lengkap, dan layanan yang lebih baik
-        akan segera hadir untuk Anda.
-      </p>
+    <script>
+        // UBAH TANGGAL PELUNCURAN DI SINI
+        const launchDate = new Date("2027-01-11T01:00:00+07:00").getTime();
 
-      <div class="countdown">
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
 
-        <div class="time-box">
-          <strong id="days">00</strong>
-          <small>Days</small>
-        </div>
+            if (distance <= 0) {
+                document.querySelector(".countdown").innerHTML = "<h2 style='color:#ffe9a8;font-family:Bangers,cursive;font-size:42px;letter-spacing:3px;'>WE ARE LIVE — NEW WORLD!</h2>";
+                return;
+            }
 
-        <div class="time-box">
-          <strong id="hours">00</strong>
-          <small>Hours</small>
-        </div>
+            const days = Math.floor(distance / 86400000);
+            const hours = Math.floor((distance % 86400000) / 3600000);
+            const minutes = Math.floor((distance % 3600000) / 60000);
+            const seconds = Math.floor((distance % 60000) / 1000);
 
-        <div class="time-box">
-          <strong id="minutes">00</strong>
-          <small>Minutes</small>
-        </div>
+            document.getElementById("days").textContent = String(days).padStart(2, "0");
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
 
-        <div class="time-box">
-          <strong id="seconds">00</strong>
-          <small>Seconds</small>
-        </div>
-
-      </div>
-
-      <div class="progress-area">
-        <div class="progress-label">
-          <span>WEBSITE DEVELOPMENT</span>
-          <span>75% COMPLETED</span>
-        </div>
-
-        <div class="progress-bar">
-          <div class="progress-fill"></div>
-        </div>
-      </div>
-
-      <a href="mailto:info@example.com" class="button">
-        CONTACT US &nbsp; →
-      </a>
-
-    </section>
-  </main>
-
-  <footer>
-    <div>© 2026 <span>RK.</span> All Rights Reserved.</div>
-    <div>Designed with creativity & passion.</div>
-  </footer>
-
-</div>
-
-<script>
-
-// UBAH TANGGAL PELUNCURAN DI SINI
-const launchDate = new Date("2027-01-11T01:00:00+07:00").getTime();
-
-function updateCountdown() {
-
-  const now = new Date().getTime();
-  const distance = launchDate - now;
-
-  if (distance <= 0) {
-    document.querySelector(".countdown").innerHTML =
-      "<h2 style='color:#e8cb8d'>WE ARE LIVE!</h2>";
-    return;
-  }
-
-  const days = Math.floor(distance / 86400000);
-  const hours = Math.floor((distance % 86400000) / 3600000);
-  const minutes = Math.floor((distance % 3600000) / 60000);
-  const seconds = Math.floor((distance % 60000) / 1000);
-
-  document.getElementById("days").textContent =
-    String(days).padStart(2,"0");
-
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2,"0");
-
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2,"0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2,"0");
-}
-
-updateCountdown();
-setInterval(updateCountdown,1000);
-
-</script>
-
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
 </body>
 </html>
