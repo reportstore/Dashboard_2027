@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dashboard Suhu | Monitoring Report</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f9 0%, #f8fafd 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Container utama lebih fleksibel */
+        .dashboard-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Header dengan animasi halus dan responsive typography */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .dashboard-header h1 {
+            background: linear-gradient(135deg, #1e2a3e, #2c3e50);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            padding: 0 0.5rem;
+        }
+
+        .dashboard-header p {
+            color: #5a6e7c;
+            font-size: clamp(0.95rem, 3vw, 1.15rem);
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        /* Grid responsif: dari mobile (1 kolom) sampai desktop (3 kolom) */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 1rem 0 2rem;
+        }
+
+        /* Kartu modern dengan efek glassmorphism ringan */
+        .category-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efek hover yang lebih halus & responsif */
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255,255,255,0.8);
+        }
+
+        /* Icon container dengan animasi */
+        .card-icon {
+            font-size: 3.8rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.3s ease;
+            background: rgba(245, 248, 250, 0.7);
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card:hover .card-icon {
+            transform: scale(1.08);
+        }
+
+        .card-icon i {
+            font-size: 3.2rem;
+        }
+
+        .category-title {
+            font-size: clamp(1.3rem, 5vw, 1.8rem);
+            font-weight: 700;
+            margin: 0.75rem 0 0.4rem;
+            letter-spacing: -0.3px;
+        }
+
+        .category-desc {
+            font-size: 0.85rem;
+            color: #5e7a93;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            opacity: 0.8;
+        }
+
+        /* Badge interaktif tambahan */
+        .badge-new {
+            background: #eef2ff;
+            border-radius: 30px;
+            padding: 0.2rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #2c5f8a;
+            margin-top: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Tema warna spesifik untuk tiap kategori (icon + hover background) */
+        /* Suhu Equipment - nuansa biru steel */
+        .card-equipment .card-icon i { color: #2c7da0; }
+        .card-equipment:hover { background: linear-gradient(135deg, #f0f9ff, #ffffff); border-bottom: 3px solid #2c7da0; }
+        .card-equipment .category-title { color: #1f5068; }
+
+        /* Suhu Ambience - ungu lavender */
+        .card-ambience .card-icon i { color: #8e6c88; }
+        .card-ambience:hover { background: linear-gradient(135deg, #faf5ff, #ffffff); border-bottom: 3px solid #9b6b9e; }
+        .card-ambience .category-title { color: #5e3a5e; }
+
+        /* Suhu Product - hijau tosca / segar */
+        .card-product .card-icon i { color: #2d6a4f; }
+        .card-product:hover { background: linear-gradient(135deg, #eef7f0, #ffffff); border-bottom: 3px solid #40916c; }
+        .card-product .category-title { color: #1e4a3b; }
+
+        /* Statistik ringkasan responsif */
+        .stats-summary {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 3rem;
+            padding: 1rem 0;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #2c3e50;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .stat-item i {
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        /* Footer kecil */
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            color: #7e8c9e;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Animasi loading sederhana untuk interaksi */
+        @keyframes gentlePulse {
+            0% { opacity: 0.9; transform: scale(1);}
+            100% { opacity: 1; transform: scale(1.02);}
+        }
+
+        /* Responsive touch improvements */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .categories-grid {
+                gap: 1rem;
+                grid-template-columns: 1fr;
+            }
+            .category-card {
+                padding: 1.5rem 1rem;
+                border-radius: 1.6rem;
+            }
+            .card-icon {
+                width: 70px;
+                height: 70px;
+            }
+            .card-icon i {
+                font-size: 2.5rem;
+            }
+            .stats-summary {
+                gap: 0.8rem;
+            }
+            .stat-item {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* tablet landscape */
+        @media (min-width: 641px) and (max-width: 900px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        /* desktop lebar */
+        @media (min-width: 1200px) {
+            .categories-grid {
+                gap: 2rem;
+            }
+        }
+
+        /* efek focus untuk aksesibilitas keyboard */
+        .category-card:focus-visible {
+            outline: 3px solid #2c7da0;
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <div class="dashboard-header">
+        <h1>
+            <i class="fas fa-temperature-high" style="background: none; -webkit-background-clip: unset; color: #e67e22; margin-right: 8px;"></i> 
+            Dashboard Daily Report Suhu
+        </h1>
+        
+    </div>
+
+    <!-- Grid menu utama responsif dengan aksesibilitas -->
+    <div class="categories-grid">
+        <!-- Suhu Equipment -->
+        <a href="suhu-equipment.html" class="category-card card-equipment" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            <div class="category-title">MSE</div>
+            <div class="category-desc">
+                <i class="fas fa-thermometer-half"></i> 
+                <span>Monitoring Suhu Equipment</span>
+            </div>
+            <div class="badge-new">
+                <i class="fas fa-chart-simple"></i> Daily Monitoring
+            </div>
+        </a>
+
+        <!-- Suhu Ambience -->
+        <a href="suhu-ambience.html" class="category-card card-ambience" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon">
+                <i class="fas fa-wind"></i>
+            </div>
+            <div class="category-title">MSA</div>
+            <div class="category-desc">
+                <i class="fas fa-thermometer-half"></i>
+                <span>Monitoring Suhu Ambience</span>
+            </div>
+            <div class="badge-new">
+                <i class="fas fa-chart-line"></i> Daily Monitoring
+            </div>
+        </a>
+
+        <!-- Suhu Product -->
+        <a href="suhu-product.html" class="category-card card-product" target="_blank" rel="noopener noreferrer">
+            <div class="card-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="category-title">MSP</div>
+            <div class="category-desc">
+                <i class="fas fa-thermometer-half"></i>
+                <span>Monitoring Suhu Product</span>
+            </div>
+            <div class="badge-new">
+                <i class="fas fa-clipboard-list"></i> Daily Monitoring 
+            </div>
+        </a>
+       
+    </div>
+
+    <!-- Informasi tambahan ringkasan / status monitoring (responsif) -->
+    <div class="stats-summary">
+        <div class="stat-item">
+            <i class="fas fa-calendar-week"></i>
+            <span>Update real-time: <strong>Hari Ini</strong></span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>3 Kategori Aktif</span>
+        </div>
+        <div class="stat-item">
+            <i class="fas fa-bell"></i>
+            <span>Notifikasi <strong>normal</strong></span>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <span><i class="far fa-clock"></i> Data tersegmentasi per kategori | Daily Report</span>
+        <span><i class="fas fa-mobile-alt"></i> Akses dari perangkat apapun</span>
+    </div>
+</div>
+
+<!-- optional script untuk dynamic greeting atau efek tracking ringan (tidak mengganggu responsif) -->
+<script>
+    (function() {
+        // Hanya sentuhan kecil: menambahkan efek visual saat kartu ditekan pada sentuhan (mobile)
+        const cards = document.querySelectorAll('.category-card');
+        if (cards.length) {
+            cards.forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transition = 'transform 0.1s ease';
+                    this.style.transform = 'scale(0.98)';
+                }, { passive: true });
+                card.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                    setTimeout(() => {
+                        this.style.transition = '';
+                    }, 150);
+                });
+                // tambahan sedikit efek untuk aksesibilitas
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        window.open(card.href, '_blank');
+                    }
+                });
+            });
+        }
+
+        // Opsional: console log bahwa dashboard responsif siap
+        console.log('✅ Dashboard Suhu Responsif aktif — pilih kategori untuk laporan detail');
+    })();
+</script>
+</body>
+</html>
